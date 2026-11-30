@@ -5,6 +5,7 @@ import NewsletterForm from '../components/NewsletterForm.tsx';
 import headshot from '../assets/michael-kalous-headshot.png';
 import { AUTHOR, BOOK } from '../consts';
 import { formatDate } from '../lib/posts';
+import { readingTime } from '../lib/reading-time';
 import { getEditions, editionExcerpt, editionUrl } from '../lib/newsletters';
 
 const NEWSLETTER = BOOK.title;
@@ -87,7 +88,7 @@ const whatYouGet = [
                   )}
                   <div class="min-w-0">
                     <p class="text-sm text-muted">
-                      <time datetime={edition.data.date.toISOString().slice(0, 10)}>{formatDate(edition.data.date)}</time>
+                      <time datetime={edition.data.date.toISOString().slice(0, 10)}>{formatDate(edition.data.date)}</time> · {readingTime(edition.body)}
                     </p>
                     <h3 class="mt-1 font-serif text-2xl group-hover:underline">{edition.data.title}</h3>
                     <p class="mt-2 text-muted">{editionExcerpt(edition)}</p>

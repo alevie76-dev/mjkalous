@@ -3,6 +3,7 @@ import BaseLayout from './BaseLayout.astro';
 import NewsletterForm from '../components/NewsletterForm.tsx';
 import { SITE, BOOK } from '../consts';
 import { formatDate } from '../lib/posts';
+import { readingTime } from '../lib/reading-time';
 import { editionExcerpt, editionUrl, type Edition } from '../lib/newsletters';
 
 interface Props {
@@ -44,7 +45,7 @@ const jsonLd = {
     <header class="bg-gradient-to-b from-sky/60 to-paper">
       <div class="container-site max-w-3xl py-14 sm:py-20">
         <a href="/newsletter#past-letters" class="text-sm font-semibold no-underline hover:underline">← All letters</a>
-        <p class="eyebrow mt-6">Monthly Letter · <time datetime={isoDate}>{formatDate(date)}</time></p>
+        <p class="eyebrow mt-6">Monthly Letter · <time datetime={isoDate}>{formatDate(date)}</time> · {readingTime(edition.body)}</p>
         <h1 class="mt-3 text-5xl font-medium sm:text-6xl">{title}</h1>
       </div>
     </header>

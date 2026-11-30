@@ -1,5 +1,6 @@
 ---
 import { formatDate, postExcerpt, postUrl, categorySlug, type Post } from '../lib/posts';
+import { readingTime } from '../lib/reading-time';
 
 interface Props {
   post: Post;
@@ -29,7 +30,7 @@ const { title, date, categories, heroImage, heroImageAlt } = post.data;
     }
   </div>
   <div class="flex flex-1 flex-col p-6">
-    <p class="text-sm text-muted"><time datetime={date.toISOString().slice(0, 10)}>{formatDate(date)}</time></p>
+    <p class="text-sm text-muted"><time datetime={date.toISOString().slice(0, 10)}>{formatDate(date)}</time> · {readingTime(post.body)}</p>
     <Heading class="mt-2 text-2xl font-medium">
       <a href={postUrl(post)} class="text-ink no-underline after:absolute after:inset-0 hover:text-clay">{title}</a>
     </Heading>

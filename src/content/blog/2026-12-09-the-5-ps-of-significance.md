@@ -11,8 +11,10 @@ tags:
   - Purpose
 heroImage: /uploads/5-ps-of-significance.jpg
 heroImageAlt: Michael Kalous speaking to the camera in his office
-excerpt: "I believe that the main need of a man is significance. Provide, protect, purpose and meaning, possibility for adventure, and passion: these are the 5 P's."
-youtubeId: ""
+excerpt: "I believe that the main need of a man is significance. Provide,
+  protect, purpose and meaning, possibility for adventure, and passion: these
+  are the 5 P's."
+youtubeId: https://youtu.be/XTNr-6I6Pkk
 videoVertical: true
 draft: true
 ---
@@ -73,4 +75,5 @@ As I was thinking about that, I thought that might be a good thing for other peo
 
 So, just think about that. And if you have something you'd like to add or [share with me](/contact), I'd be glad to hear it.
 
-God bless.
+God bless,
+Michael

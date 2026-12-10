@@ -10,13 +10,13 @@ tags:
   - Hope
   - Love
   - Healing
-excerpt: "She came to us to find new hope, a very scared and little girl with
-  big blue eyes and golden curls. And one day, though we may not see, sweet love
-  may bloom and set her free."
+excerpt: She came to us to find new hope, a very scared and little girl with big
+  blue eyes and golden curls. And one day, though we may not see, sweet love may
+  bloom and set her free.
 draft: true
 ---
 
-*Draft for Michael: your poem as you sent it. Add any context you like before or after it, and choose a photo. Delete this note before publishing.*
+## *Draft for Michael: your poem as you sent it. Add any context you like before or after it, and choose a photo. Delete this note before publishing.*
 
 She came to us to find new hope
 She came to find the will to cope

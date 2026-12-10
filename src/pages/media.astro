@@ -1,0 +1,304 @@
+---
+import { Image } from 'astro:assets';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import bookCover from '../assets/book-cover.webp';
+import { AUTHOR, BOOK, SITE, SPEAKING_TOPICS, TESTIMONIALS } from '../consts';
+
+// While true: a draft banner shows, search engines are told not to index the page,
+// and the bios and interview questions are marked for Michael's review.
+// Also remove the '/media' check from the sitemap filter in astro.config.mjs at launch.
+const DRAFT = true;
+
+const PHOTO_CREDIT = 'Sheridan England Photography';
+
+// Headshots from Sheridan England Photography (gallery files noted in `source`).
+// To add one: put the full-resolution JPG in public/media/ and set `file` to its name.
+const photos: { file?: string; source: string; label: string; use: string; alt: string }[] = [
+  {
+    source: '_67A4708',
+    label: 'Headshot with hat',
+    use: 'Main headshot',
+    alt: 'Michael J. Kalous in a gray hat and navy shirt, smiling, autumn trees behind him',
+  },
+  {
+    source: '_67A4723',
+    label: 'Headshot without hat',
+    use: 'Formal settings, print',
+    alt: 'Michael J. Kalous in a navy shirt, smiling, autumn trees behind him',
+  },
+  {
+    source: '_67A4719',
+    label: 'Arms crossed, with hat',
+    use: 'Event flyers, podcast art',
+    alt: 'Michael J. Kalous in a gray hat and navy shirt with his arms crossed',
+  },
+  {
+    source: '_67A4701',
+    label: 'Full length, with hat',
+    use: 'Banners and posters',
+    alt: 'Michael J. Kalous standing in tall grass in a gray hat, navy shirt and jeans',
+  },
+];
+
+const shortBio = `${SITE.name} is a Licensed Clinical Professional Counselor, founder of ${AUTHOR.practice.name} in Helena, Montana, a TEDx Helena speaker, and the author of ${BOOK.title} (${BOOK.publisher.name}, 2026). A survivor of childhood abuse, abandonment, and neglect, he writes and speaks about hope, faith, and healing from trauma.`;
+
+const longBio = [
+  `${SITE.name} was born on a cold Montana morning in a car and survived a childhood of abuse, abandonment, and neglect. His own healing became a lifelong calling to help others find hope in their stories.`,
+  `For more than 25 years he has walked alongside individuals and families as a Family Health Advocate, a Licensed Clinical Professional Counselor (LCPC), and a Christian counselor. In ${AUTHOR.practice.founded} he founded ${AUTHOR.practice.name} in Helena, where he helps people heal from trauma, couples rebuild safety and trust, and families restore connection. He believes healing is rooted in the restoration of relationships: with ourselves, with others, and with God.`,
+  `Michael's TEDx Helena talk, “The Building of Hope and Resilience in a Child,” explores how children survive hard beginnings. His book, ${BOOK.title} (${BOOK.publisher.name}, 2026), shares his story alongside practical tools for healing. He speaks to churches, schools, counseling organizations, and community groups.`,
+  `Michael and his wife, Kari, have been married for more than 36 years and raised four children. They enjoy exploring Montana's back roads, camping, and kayaking.`,
+];
+
+const questions = [
+  'You were born in a car on a cold Montana morning. How has the way your life began shaped who you are?',
+  'What does “wisdom from the wreckage” mean to you?',
+  'Your TEDx talk is about hope and resilience in children. What helped you survive, and what helps children today?',
+  'As both a survivor and a counselor, what do you understand about trauma that training alone could not teach you?',
+  'Where does faith fit in the work of healing? What do you say to someone who feels God was absent?',
+  'You and Kari have been married more than 36 years. What did your past make hard in marriage, and what helped?',
+  'You say healing is rooted in the restoration of relationships. What does that look like in practice?',
+  'What is the first step for someone carrying a painful past who doesn’t know where to start?',
+  'You talk about the 5 P’s of significance for men. What are they, and why do men need them?',
+  'What do you hope a reader feels when they close your book?',
+];
+
+const appearances = [
+  {
+    kind: 'TEDx Helena, 2017',
+    title: 'The Building of Hope and Resilience in a Child',
+    href: 'https://www.youtube.com/watch?v=w3mWLQqn0JI',
+  },
+  {
+    kind: 'ReaderHouse Author Roundtable, July 2026',
+    title: `Interview about ${BOOK.title}`,
+    href: 'https://www.youtube.com/watch?v=NiztU2zL9LE&t=1316s',
+  },
+];
+
+const pubDate = new Date(`${BOOK.datePublished}T00:00:00Z`).toLocaleDateString('en-US', {
+  year: 'numeric',
+  month: 'long',
+  day: 'numeric',
+  timeZone: 'UTC',
+});
+
+const bookFacts = [
+  { label: 'Publisher', value: BOOK.publisher.name },
+  { label: 'Published', value: pubDate },
+  { label: 'Length', value: `${BOOK.pages} pages` },
+  { label: 'ISBN', value: BOOK.isbn },
+];
+---
+
+<BaseLayout
+  title="Media Kit"
+  description={`Bios, photos, book details, talk topics, and interview questions for ${SITE.name}, author of ${BOOK.title}.`}
+  noindex={DRAFT}
+>
+  {
+    DRAFT && (
+      <div class="bg-clay/15 py-3 text-center text-sm">
+        <strong>Draft for Michael's review.</strong> Hidden from search engines and not linked from the site yet.
+      </div>
+    )
+  }
+
+  <section class="bg-gradient-to-b from-sky/60 to-paper">
+    <div class="container-site py-14 sm:py-20">
+      <p class="eyebrow">Press &amp; Speaking</p>
+      <h1 class="mt-3 max-w-3xl text-5xl font-medium sm:text-6xl">Media Kit</h1>
+      <p class="mt-5 max-w-2xl text-lg text-ink/80 sm:text-xl">
+        For journalists, podcast hosts, and event organizers: everything you need to introduce {SITE.name}, in one place.
+        Use any of it freely with credit.
+      </p>
+      <div class="mt-8 flex flex-wrap gap-3">
+        <a href={`mailto:${SITE.email}`} class="btn btn-primary" data-track="media_cta" data-track-label="email">Email Michael</a>
+        <a href="/speaking#request" class="btn btn-secondary" data-track="media_cta" data-track-label="booking">Request Michael to Speak</a>
+      </div>
+      <nav class="mt-10 flex flex-wrap gap-x-6 gap-y-2 text-sm" aria-label="On this page">
+        <a href="#bios">Bios</a>
+        <a href="#photos">Photos</a>
+        <a href="#book">The Book</a>
+        <a href="#topics">Talk Topics</a>
+        <a href="#questions">Interview Questions</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </section>
+
+  <section id="bios" class="scroll-mt-24 pb-16 sm:pb-24" aria-labelledby="bios-heading">
+    <div class="container-site"><div class="max-w-4xl">
+      <h2 id="bios-heading" class="text-4xl font-medium sm:text-5xl">Bios</h2>
+      {DRAFT && <p class="mt-3 text-sm text-muted">Draft: Michael to review and edit both bios.</p>}
+
+      <div class="mt-8 rounded-2xl border border-line bg-white p-6 sm:p-8">
+        <div class="flex items-baseline justify-between gap-4">
+          <h3 class="font-serif text-2xl">Short bio <span class="text-base text-muted">(about 50 words)</span></h3>
+          <button type="button" class="copy-btn text-sm font-semibold text-clay underline" data-copy="bio-short">Copy</button>
+        </div>
+        <p id="bio-short" class="mt-4">{shortBio}</p>
+      </div>
+
+      <div class="mt-6 rounded-2xl border border-line bg-white p-6 sm:p-8">
+        <div class="flex items-baseline justify-between gap-4">
+          <h3 class="font-serif text-2xl">Long bio <span class="text-base text-muted">(about 200 words)</span></h3>
+          <button type="button" class="copy-btn text-sm font-semibold text-clay underline" data-copy="bio-long">Copy</button>
+        </div>
+        <div id="bio-long" class="mt-4 space-y-4">
+          {longBio.map((p) => <p>{p}</p>)}
+        </div>
+      </div>
+    </div></div>
+  </section>
+
+  <section id="photos" class="scroll-mt-24 bg-sand py-16 sm:py-24" aria-labelledby="photos-heading">
+    <div class="container-site">
+      <h2 id="photos-heading" class="text-4xl font-medium sm:text-5xl">Photos</h2>
+      <p class="mt-4 max-w-2xl text-muted">
+        Full-resolution files, suitable for print. Please credit: <strong>Photo: {PHOTO_CREDIT}</strong>.
+      </p>
+      <div class="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+        {
+          photos.map((p) => (
+            <figure class="flex flex-col rounded-2xl bg-white p-4">
+              {p.file ? (
+                <img
+                  src={`/media/${p.file}`}
+                  alt={p.alt}
+                  loading="lazy"
+                  class="aspect-[2/3] w-full rounded-xl object-cover"
+                />
+              ) : (
+                <div class="flex aspect-[2/3] w-full flex-col items-center justify-center rounded-xl border-2 border-dashed border-line bg-paper text-center text-muted">
+                  <span class="font-serif text-xl">Photo coming soon</span>
+                </div>
+              )}
+              <figcaption class="mt-4 flex flex-1 flex-col">
+                <span class="font-serif text-xl">{p.label}</span>
+                <span class="text-sm text-muted">{p.use}</span>
+                <span class="mt-1 text-xs text-muted">Photo: {PHOTO_CREDIT}</span>
+                {p.file ? (
+                  <a href={`/media/${p.file}`} download class="btn btn-secondary mt-4 self-start" data-track="media_download" data-track-label={p.source}>
+                    Download
+                  </a>
+                ) : (
+                  <span class="mt-4 text-sm text-muted">Download available soon</span>
+                )}
+              </figcaption>
+            </figure>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section id="book" class="scroll-mt-24 py-16 sm:py-24" aria-labelledby="book-heading">
+    <div class="container-site grid gap-10 md:grid-cols-[auto_1fr] md:gap-16">
+      <div>
+        <Image src={bookCover} alt={`Cover of ${BOOK.title} by ${SITE.name}`} widths={[240, 320]} sizes="240px" class="w-60 rounded-lg shadow-lg" />
+        <a href="/images/book-cover.webp" download class="mt-4 inline-block text-sm font-semibold text-clay underline">Download the cover</a>
+      </div>
+      <div>
+        <h2 id="book-heading" class="text-4xl font-medium sm:text-5xl"><em>{BOOK.title}</em></h2>
+        <p class="mt-4 text-lg">{BOOK.blurb}</p>
+        <p class="mt-3 text-muted">{BOOK.tagline.join(' ')}</p>
+        <dl class="mt-8 grid max-w-lg grid-cols-[auto_1fr] gap-x-6 gap-y-2">
+          {
+            bookFacts.map((f) => (
+              <>
+                <dt class="font-semibold">{f.label}</dt>
+                <dd>{f.value}</dd>
+              </>
+            ))
+          }
+        </dl>
+        <p class="mt-6 text-muted">Available from {BOOK.retailers.map((r) => r.name).join(', ')}, and wherever books are sold.</p>
+
+        <h3 class="mt-10 font-serif text-2xl">What readers say</h3>
+        <div class="mt-4 space-y-5">
+          {
+            TESTIMONIALS.slice(0, 3).map((t) => (
+              <blockquote class="border-l-2 border-clay pl-4">
+                <p class="italic">“{t.quote}”</p>
+                <footer class="mt-1 text-sm text-muted">Reader review, {t.attribution}</footer>
+              </blockquote>
+            ))
+          }
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="topics" class="scroll-mt-24 bg-sand py-16 sm:py-24" aria-labelledby="topics-heading">
+    <div class="container-site">
+      <h2 id="topics-heading" class="text-4xl font-medium sm:text-5xl">Talk topics</h2>
+      <dl class="mt-10 grid gap-6 sm:grid-cols-2">
+        {
+          SPEAKING_TOPICS.map((t) => (
+            <div class="rounded-2xl bg-white p-6 sm:p-8">
+              <dt class="font-serif text-2xl">{t.title}</dt>
+              <dd class="mt-2 text-muted">{t.body}</dd>
+            </div>
+          ))
+        }
+      </dl>
+      <p class="mt-8 text-muted">
+        Each can be a keynote, a workshop, a book talk, or a conversation, in person or online.
+        <a href="/speaking">More on speaking</a>.
+      </p>
+
+      <h3 class="mt-14 font-serif text-3xl">Past appearances</h3>
+      <ul class="mt-6 space-y-4">
+        {
+          appearances.map((a) => (
+            <li>
+              <span class="block text-sm font-semibold text-muted">{a.kind}</span>
+              <a href={a.href} class="font-serif text-xl">{a.title}</a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <section id="questions" class="scroll-mt-24 py-16 sm:py-24" aria-labelledby="questions-heading">
+    <div class="container-site"><div class="max-w-4xl">
+      <h2 id="questions-heading" class="text-4xl font-medium sm:text-5xl">Interview questions</h2>
+      <p class="mt-4 text-muted">
+        Questions Michael enjoys answering. Use them as they are or as a starting point.
+        {DRAFT && <span class="block text-sm">Draft: Michael to review and edit the list.</span>}
+      </p>
+      <ol class="mt-8 list-decimal space-y-3 pl-6 text-lg">
+        {questions.map((q) => <li>{q}</li>)}
+      </ol>
+    </div></div>
+  </section>
+
+  <section id="contact" class="scroll-mt-24 bg-gradient-to-b from-paper to-sky/40 py-16 sm:py-24" aria-labelledby="contact-heading">
+    <div class="container-site"><div class="max-w-4xl">
+      <h2 id="contact-heading" class="text-4xl font-medium sm:text-5xl">Contact</h2>
+      <p class="mt-5 text-lg">
+        For interviews, appearances, and review copies, email <a href={`mailto:${SITE.email}`}>{SITE.email}</a>.
+        To invite Michael to speak, use the <a href="/speaking#request">speaking request form</a>.
+      </p>
+      <p class="mt-3 text-muted">Michael is based in {AUTHOR.locality}, Montana, and speaks in person or online.</p>
+    </div></div>
+  </section>
+</BaseLayout>
+
+<script>
+  for (const btn of document.querySelectorAll<HTMLButtonElement>('.copy-btn')) {
+    btn.addEventListener('click', async () => {
+      const el = document.getElementById(btn.dataset.copy ?? '');
+      if (!el) return;
+      const text = [...el.querySelectorAll('p')].map((p) => p.textContent?.trim()).join('\n\n') || el.textContent?.trim() || '';
+      try {
+        await navigator.clipboard.writeText(text);
+        btn.textContent = 'Copied';
+        setTimeout(() => (btn.textContent = 'Copy'), 2000);
+      } catch {
+        btn.textContent = 'Select and copy';
+      }
+    });
+  }
+</script>

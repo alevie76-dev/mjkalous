@@ -10,13 +10,13 @@ tags:
   - Truth
   - Justice
   - Free Will
-excerpt: "There is so much hate and discord among people that peace seems
+excerpt: There is so much hate and discord among people that peace seems
   scattered among the hills, like sheep without a shepherd. Love and truth must
-  walk hand in hand. Now here we stand at the point of decision."
+  walk hand in hand. Now here we stand at the point of decision.
 draft: true
 ---
 
-*Draft for Michael: this is your piece as you sent it, with only the line breaks tidied for the web. A photo is still to come. Change anything you like, and delete this note before publishing.*
+## *Draft for Michael: this is your piece as you sent it, with only the line breaks tidied for the web. A photo is still to come. Change anything you like, and delete this note before publishing.*
 
 I do not like what I see happening in the world today. There is so much hate and discord among people that peace seems scattered among the hills, like sheep without a shepherd. Wolves seek to kill and destroy. Hunger and danger await the ill-prepared and unwary. My hope in this writing is to invite a decision.
 

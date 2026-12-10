@@ -83,6 +83,16 @@ collections:
         widget: text
         required: false
         hint: 'Used for the search engine description and the post card preview. One or two sentences.'
+      - name: youtubeId
+        label: YouTube Video
+        widget: string
+        required: false
+        hint: 'Optional. Paste a YouTube link (or its ID) to show the video at the top of the post. The Hero Image becomes the picture shown before it plays.'
+      - name: videoVertical
+        label: Vertical Video (filmed on a phone)
+        widget: boolean
+        default: false
+        required: false
       - name: draft
         label: Draft (hide from the site)
         widget: boolean

@@ -18,6 +18,14 @@ const blog = defineCollection({
     heroImage: z.string().optional(),
     heroImageAlt: z.string().optional(),
     excerpt: z.string().optional(),
+    // YouTube video shown at the top of the post in place of the hero image (the hero becomes its poster).
+    // Accepts the 11-character ID or a pasted YouTube link; blank means no video.
+    youtubeId: z
+      .string()
+      .optional()
+      .transform((v) => v?.trim().match(/(?:youtu\.be\/|v=|shorts\/|embed\/)?([A-Za-z0-9_-]{11})(?:[?&#].*)?$/)?.[1] || undefined),
+    // True for phone-shot (portrait) videos so the player is tall instead of wide.
+    videoVertical: z.boolean().default(false),
     draft: z.boolean().default(false),
   }),
 });

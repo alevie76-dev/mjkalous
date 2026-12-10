@@ -3,8 +3,9 @@ import { getImage, type ImageMetadata } from 'astro:assets';
 import BaseLayout from './BaseLayout.astro';
 import BlogCard from '../components/BlogCard.astro';
 import Newsletter from '../components/Newsletter.astro';
+import VideoEmbed from '../components/VideoEmbed.astro';
 import { SITE, BOOK } from '../consts';
-import { formatDate, postExcerpt, postUrl, categorySlug, type Post } from '../lib/posts';
+import { formatDate, postExcerpt, postUrl, postSlug, categorySlug, type Post } from '../lib/posts';
 import { readingTime } from '../lib/reading-time';
 
 interface Props {
@@ -13,12 +14,13 @@ interface Props {
 }
 
 const { post, related } = Astro.props;
-const { title, date, categories, tags, heroImage, heroImageAlt } = post.data;
+const { title, date, categories, tags, heroImage, heroImageAlt, youtubeId, videoVertical } = post.data;
 const description = postExcerpt(post);
 const url = new URL(postUrl(post), Astro.site).toString();
 const isoDate = date.toISOString().slice(0, 10);
 const uploads = import.meta.glob<ImageMetadata>('/public/uploads/**/*.{jpg,jpeg,png,webp,avif,gif,JPG,JPEG,PNG,WEBP,AVIF,GIF}', { import: 'default' });
 const loadHero = heroImage ? uploads[`/public${heroImage}`] : undefined;
+const poster = youtubeId && loadHero ? await loadHero() : undefined;
 const shareImage = loadHero
   ? await getImage({ src: await loadHero(), width: 1200, height: 900, fit: 'contain', background: '#fbf7f0', format: 'jpg' })
   : undefined;
@@ -74,7 +76,11 @@ const share = [
     </header>
 
     {
-      heroImage && (
+      youtubeId && poster ? (
+        <div class="container-site max-w-4xl">
+          <VideoEmbed id={youtubeId} title={title} poster={poster} trackLabel={`blog-${postSlug(post)}`} vertical={videoVertical} />
+        </div>
+      ) : heroImage && (
         <div class="container-site max-w-4xl">
           <img
             src={heroImage}

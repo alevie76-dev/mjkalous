@@ -14,12 +14,14 @@ interface Props {
   duration?: string;
   /** Start playback this many seconds in, e.g. to jump to Michael's segment of a longer show. */
   start?: number;
+  /** Portrait (9:16) player for phone-shot videos. */
+  vertical?: boolean;
 }
 
-const { id, title, poster, trackLabel, duration, start } = Astro.props;
+const { id, title, poster, trackLabel, duration, start, vertical = false } = Astro.props;
 ---
 
-<div class="video-embed relative aspect-video overflow-hidden rounded-2xl bg-ink shadow-lg" data-video-id={id} data-video-title={title} data-video-start={start}>
+<div class:list={['video-embed relative overflow-hidden rounded-2xl bg-ink shadow-lg', vertical ? 'mx-auto aspect-[9/16] w-full max-w-sm' : 'aspect-video']} data-video-id={id} data-video-title={title} data-video-start={start}>
   <button type="button" data-track="video_play" data-track-label={trackLabel} class="group absolute inset-0 h-full w-full cursor-pointer">
     <Image src={poster} alt="" widths={[480, 800, 1280]} sizes="(min-width: 1024px) 800px, 100vw" quality={70} class="h-full w-full object-cover" />
     <span class="absolute inset-0 bg-ink/20 transition-colors group-hover:bg-ink/10"></span>

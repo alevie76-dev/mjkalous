@@ -16,7 +16,7 @@ excerpt: "In the chill of early morning, before the break of day, heaven’s
 draft: true
 ---
 
-*Draft for Michael: your poem as you sent it. Add any context you like before or after it, and choose a photo. Delete this note before publishing.*
+## *Draft for Michael: your poem as you sent it. Add any context you like before or after it, and choose a photo. Delete this note before publishing.*
 
 In the chill of early morning, before the break of day
 In the quiet time before the sun’s loud light

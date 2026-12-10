@@ -10,12 +10,12 @@ tags:
   - Trauma
   - Trust
   - Healing
-excerpt: "Stepping out of reality, I walk through life a critic ghost. Somehow I
-  must find the courage to reenter the darkness and learn to trust again."
+excerpt: Stepping out of reality, I walk through life a critic ghost. Somehow I
+  must find the courage to reenter the darkness and learn to trust again.
 draft: true
 ---
 
-*Draft for Michael: your poem as you sent it. Add any context you like before or after it, and choose a photo. Delete this note before publishing.*
+## *Draft for Michael: your poem as you sent it. Add any context you like before or after it, and choose a photo. Delete this note before publishing.*
 
 The curtain opens to suspense
 fear, trauma, and murder of innocence

@@ -10,7 +10,7 @@ tags:
   - Truth
   - Justice
   - Free Will
-heroImage: /uploads/sunlit-shoreline-beneath-wooded-hills.png
+heroImage: /uploads/sunlit-shoreline-beneath-wooded-hills_flat.png
 heroImageAlt: Beach on a lake with mountains in the distance.
 excerpt: There is so much hate and discord among people that peace seems
   scattered among the hills, like sheep without a shepherd. Love and truth must

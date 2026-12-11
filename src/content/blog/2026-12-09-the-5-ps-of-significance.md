@@ -16,7 +16,7 @@ excerpt: "I believe that the main need of a man is significance. Provide,
   are the 5 P's."
 youtubeId: https://youtu.be/XTNr-6I6Pkk
 videoVertical: true
-draft: true
+draft: false
 ---
 #### *Draft for Michael: these are your words from the video, typed out and lightly tidied for reading. The section headings are only suggestions. Change anything you like, and delete this note before publishing.*
 

@@ -51,17 +51,10 @@ const audiences = [
   <section id="upcoming" class="scroll-mt-24 pb-16 sm:pb-24" aria-labelledby="upcoming-heading">
     <div class="container-site">
       <h2 id="upcoming-heading" class="text-4xl font-medium sm:text-5xl">Upcoming Appearances</h2>
-      <article class="mt-6 rounded-2xl border border-line bg-white p-6 sm:p-8">
-        <p class="text-sm font-semibold text-muted"><time datetime="2026-12-13">Sunday, December 13, 2026</time></p>
-        <p class="mt-1 text-sm font-semibold text-muted"><time datetime="10:00">10:00 a.m.</time>–<time datetime="14:00">2:00 p.m.</time></p>
-        <h3 class="mt-2 text-3xl font-medium">Book Signing in Great Falls</h3>
-        <p class="mt-2 text-muted">
-          <span class="block font-semibold">Town Square Market</span>
-          715 13th Ave South, Great Falls, MT
-        </p>
-        <p class="mt-4">Meet Michael at a signing for <em>{BOOK.title}</em>.</p>
-        <a href="https://www.facebook.com/events/1101321766232006" class="btn btn-secondary mt-5">View Event on Facebook</a>
-      </article>
+      <p class="mt-6 max-w-2xl text-lg text-muted">
+        No public appearances are scheduled right now. Check back soon, or
+        <a href="#request" class="underline" data-track="speaking_cta" data-track-label="upcoming-empty">invite Michael to speak</a>.
+      </p>
     </div>
   </section>
 
@@ -69,6 +62,14 @@ const audiences = [
     <div class="container-site">
       <h2 id="past-heading" class="text-4xl font-medium sm:text-5xl">Past Appearances</h2>
       <div class="mt-8 grid gap-8 lg:grid-cols-2">
+        <article class="flex flex-col rounded-2xl border border-line bg-white p-6 sm:p-8 lg:col-span-2">
+          <p class="eyebrow">Book Signing</p>
+          <h3 class="mt-3 text-3xl font-medium">Book Signing in Great Falls</h3>
+          <p class="mt-4 text-muted">
+            <time datetime="2026-12-13">December 13, 2026</time>, Town Square Market, Great Falls, MT.
+            A signing for <em>{BOOK.title}</em>.
+          </p>
+        </article>
         <article class="flex flex-col rounded-2xl border border-line bg-white p-6 sm:p-8">
           <p class="eyebrow">Author Interview</p>
           <h3 class="mt-3 text-3xl font-medium">ReaderHouse Author Roundtable</h3>

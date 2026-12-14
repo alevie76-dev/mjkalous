@@ -18,8 +18,6 @@ youtubeId: https://youtu.be/XTNr-6I6Pkk
 videoVertical: true
 draft: false
 ---
-#### *Draft for Michael: these are your words from the video, typed out and lightly tidied for reading. The section headings are only suggestions. Change anything you like, and delete this note before publishing.*
-
 I decided today that I wanted to share something that I believe affects almost every person on Earth. This came about from a conversation I had with a client of mine, whom I'll call Paul.
 
 I was explaining to Paul that I believe that the main need of a man is significance, and I had developed what I call the 5 P's of significance for a man. Those are:

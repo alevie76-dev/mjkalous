@@ -1,5 +1,5 @@
 // Remembers whether the newsletter popup should stay hidden for this visitor.
-export const POPUP_DELAY_MS = 10_000;
+export const POPUP_DELAY_MS = 20_000;
 const DISMISS_DAYS = 14;
 const DISMISSED_KEY = 'mjk-popup-dismissed';
 const SUBSCRIBED_KEY = 'mjk-subscribed';

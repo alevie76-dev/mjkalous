@@ -44,8 +44,7 @@ export default defineConfig({
   },
   integrations: [
     react(),
-    // /media stays out of the sitemap while it's a draft; remove that check when it launches.
-    sitemap({ filter: (page) => !page.includes('/admin') && !page.endsWith('/media') }),
+    sitemap({ filter: (page) => !page.includes('/admin') }),
   ],
   vite: {
     plugins: [tailwindcss()],

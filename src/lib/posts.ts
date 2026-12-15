@@ -45,8 +45,8 @@ export async function getPostPages(): Promise<Post[]> {
 /**
  * Published posts for lists, feeds and "related" links, newest first. In production builds,
  * scheduled posts are left out until their date; the daily rebuild
- * (.github/workflows/daily-rebuild.yml) lists them that morning. The sitemap leaves them
- * out the same way (astro.config.mjs).
+ * (.github/workflows/daily-rebuild.yml) lists them that morning. They are still in the
+ * sitemap from the start, so Google can find them early.
  */
 export async function getPosts(): Promise<Post[]> {
   const posts = await getPostPages();

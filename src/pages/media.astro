@@ -2,6 +2,10 @@
 import { Image } from 'astro:assets';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import bookCover from '../assets/book-cover.webp';
+import photo4701 from '../assets/media/_67A4701.jpg';
+import photo4708 from '../assets/media/_67A4708.jpg';
+import photo4719 from '../assets/media/_67A4719.jpg';
+import photo4723 from '../assets/media/_67A4723.jpg';
 import { AUTHOR, BOOK, SITE, SPEAKING_TOPICS, TESTIMONIALS } from '../consts';
 
 // While true: a draft banner shows, search engines are told not to index the page,
@@ -12,27 +16,36 @@ const DRAFT = true;
 const PHOTO_CREDIT = 'Sheridan England Photography';
 
 // Headshots from Sheridan England Photography (gallery files noted in `source`).
-// To add one: put the full-resolution JPG in public/media/ and set `file` to its name.
-const photos: { file?: string; source: string; label: string; use: string; alt: string }[] = [
+// Full-resolution originals live in src/assets/media/. The page shows an optimized
+// preview; Download serves the untouched original under a credited filename.
+const photos: { image: ImageMetadata; download: string; source: string; label: string; use: string; alt: string }[] = [
   {
+    image: photo4708,
+    download: 'Michael-J-Kalous_headshot-with-hat_Photo-Sheridan-England-Photography.jpg',
     source: '_67A4708',
     label: 'Headshot with hat',
     use: 'Main headshot',
     alt: 'Michael J. Kalous in a gray hat and navy shirt, smiling, autumn trees behind him',
   },
   {
+    image: photo4723,
+    download: 'Michael-J-Kalous_headshot-no-hat_Photo-Sheridan-England-Photography.jpg',
     source: '_67A4723',
     label: 'Headshot without hat',
     use: 'Formal settings, print',
     alt: 'Michael J. Kalous in a navy shirt, smiling, autumn trees behind him',
   },
   {
+    image: photo4719,
+    download: 'Michael-J-Kalous_arms-crossed_Photo-Sheridan-England-Photography.jpg',
     source: '_67A4719',
     label: 'Arms crossed, with hat',
     use: 'Event flyers, podcast art',
     alt: 'Michael J. Kalous in a gray hat and navy shirt with his arms crossed',
   },
   {
+    image: photo4701,
+    download: 'Michael-J-Kalous_full-length_Photo-Sheridan-England-Photography.jpg',
     source: '_67A4701',
     label: 'Full length, with hat',
     use: 'Banners and posters',
@@ -161,29 +174,21 @@ const bookFacts = [
         {
           photos.map((p) => (
             <figure class="flex flex-col rounded-2xl bg-white p-4">
-              {p.file ? (
-                <img
-                  src={`/media/${p.file}`}
-                  alt={p.alt}
-                  loading="lazy"
-                  class="aspect-[2/3] w-full rounded-xl object-cover"
-                />
-              ) : (
-                <div class="flex aspect-[2/3] w-full flex-col items-center justify-center rounded-xl border-2 border-dashed border-line bg-paper text-center text-muted">
-                  <span class="font-serif text-xl">Photo coming soon</span>
-                </div>
-              )}
+              <Image
+                src={p.image}
+                alt={p.alt}
+                widths={[300, 450, 600]}
+                sizes="(min-width: 1024px) 22vw, (min-width: 640px) 45vw, 90vw"
+                class="aspect-[2/3] w-full rounded-xl object-cover"
+              />
               <figcaption class="mt-4 flex flex-1 flex-col">
                 <span class="font-serif text-xl">{p.label}</span>
                 <span class="text-sm text-muted">{p.use}</span>
                 <span class="mt-1 text-xs text-muted">Photo: {PHOTO_CREDIT}</span>
-                {p.file ? (
-                  <a href={`/media/${p.file}`} download class="btn btn-secondary mt-4 self-start" data-track="media_download" data-track-label={p.source}>
-                    Download
-                  </a>
-                ) : (
-                  <span class="mt-4 text-sm text-muted">Download available soon</span>
-                )}
+                <a href={p.image.src} download={p.download} class="btn btn-secondary mt-4 self-start" data-track="media_download" data-track-label={p.source}>
+                  Download
+                </a>
+                <span class="mt-2 text-xs text-muted">JPG, {p.image.width} × {p.image.height}</span>
               </figcaption>
             </figure>
           ))

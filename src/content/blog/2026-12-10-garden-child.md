@@ -1,7 +1,7 @@
 ---
 title: Garden Child
 slug: garden-child
-date: 2026-12-10
+date: 2026-12-16
 categories:
   - Poems
   - Healing & Recovery
@@ -10,10 +10,12 @@ tags:
   - Hope
   - Love
   - Healing
+heroImage: /uploads/img_1004.jpeg
+heroImageAlt: Sunrise paints the sky red with shrubs in the foreground.
 excerpt: She came to us to find new hope, a very scared and little girl with big
   blue eyes and golden curls. And one day, though we may not see, sweet love may
   bloom and set her free.
-draft: true
+draft: false
 ---
 
 As a counselor and therapist at a residential treatment center for children with severe emotional wounds, I heard stories of heart-wrenching abuse and abominable adult behavior.

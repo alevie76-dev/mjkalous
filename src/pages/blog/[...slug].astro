@@ -2,14 +2,15 @@
 import type { GetStaticPaths } from 'astro';
 import { render } from 'astro:content';
 import BlogPostLayout from '../../layouts/BlogPostLayout.astro';
-import { getPosts, postSlug } from '../../lib/posts';
+import { getPostPages, getPosts, postSlug } from '../../lib/posts';
 
 export const getStaticPaths = (async () => {
-  const posts = await getPosts();
-  return posts.map((post) => ({
+  // Scheduled posts get a page (reachable by link) but never appear as "related".
+  const [pages, published] = await Promise.all([getPostPages(), getPosts()]);
+  return pages.map((post) => ({
     params: { slug: postSlug(post) },
-    // "Related" = the most recent other posts.
-    props: { post, related: posts.filter((p) => p.id !== post.id).slice(0, 3) },
+    // "Related" = the most recent other published posts.
+    props: { post, related: published.filter((p) => p.id !== post.id).slice(0, 3) },
   }));
 }) satisfies GetStaticPaths;
 

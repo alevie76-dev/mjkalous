@@ -5,6 +5,29 @@ import sitemap from '@astrojs/sitemap';
 import tailwindcss from '@tailwindcss/vite';
 import { satteri } from '@astrojs/markdown-satteri';
 import { externalLinks } from './src/lib/external-links-plugin.mjs';
+import { readdirSync, readFileSync } from 'node:fs';
+
+/**
+ * URL paths of blog posts dated after today (Montana time). Their pages are built so
+ * links work early, but they stay out of the sitemap until their date. Mirrors
+ * isScheduled() in src/lib/posts.ts, which can't be imported here (config loads before
+ * content collections).
+ */
+function scheduledPostPaths() {
+  const today = new Date().toLocaleDateString('en-CA', { timeZone: 'America/Denver' });
+  const dir = new URL('./src/content/blog/', import.meta.url);
+  const paths = new Set();
+  for (const file of readdirSync(dir)) {
+    if (!file.endsWith('.md')) continue;
+    const frontmatter = readFileSync(new URL(file, dir), 'utf8').match(/^---\r?\n([\s\S]*?)\r?\n---/)?.[1] ?? '';
+    const field = (key) => frontmatter.match(new RegExp(`^${key}:[ \\t]*['"]?([^'"\\r\\n]*)`, 'm'))?.[1]?.trim();
+    const date = field('date')?.slice(0, 10);
+    if (!date || date <= today) continue;
+    paths.add(`/blog/${field('slug') || file.replace(/\.md$/, '').replace(/^\d{4}-\d{2}-\d{2}-/, '')}`);
+  }
+  return paths;
+}
+const scheduledPaths = scheduledPostPaths();
 
 export default defineConfig({
   site: 'https://mjkalous.com',
@@ -44,7 +67,7 @@ export default defineConfig({
   },
   integrations: [
     react(),
-    sitemap({ filter: (page) => !page.includes('/admin') }),
+    sitemap({ filter: (page) => !page.includes('/admin') && !scheduledPaths.has(new URL(page).pathname) }),
   ],
   vite: {
     plugins: [tailwindcss()],

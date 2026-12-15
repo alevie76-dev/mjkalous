@@ -24,19 +24,33 @@ function todayInMontana(): string {
   return new Date().toLocaleDateString('en-CA', { timeZone: 'America/Denver' });
 }
 
+/** True for a post dated after today: it has a page but isn't listed anywhere yet. */
+export function isScheduled(post: Post): boolean {
+  // Dates are stored as calendar days at UTC midnight, so the ISO date is the day itself.
+  return post.data.date.toISOString().slice(0, 10) > todayInMontana();
+}
+
+const newestFirst = (a: Post, b: Post) => b.data.date.valueOf() - a.data.date.valueOf();
+
 /**
- * Published posts, newest first. In production builds, drafts and posts dated in the
- * future are left out. A daily rebuild (.github/workflows/daily-rebuild.yml) publishes
- * scheduled posts on their date.
+ * Posts that get their own page, newest first: everything but drafts, including
+ * scheduled posts, so their links work ahead of time (e.g. in scheduled Facebook posts).
+ * Drafts are hidden in production builds only.
+ */
+export async function getPostPages(): Promise<Post[]> {
+  const posts = await getCollection('blog', ({ data }) => import.meta.env.DEV || !data.draft);
+  return posts.sort(newestFirst);
+}
+
+/**
+ * Published posts for lists, feeds and "related" links, newest first. In production builds,
+ * scheduled posts are left out until their date; the daily rebuild
+ * (.github/workflows/daily-rebuild.yml) lists them that morning. The sitemap leaves them
+ * out the same way (astro.config.mjs).
  */
 export async function getPosts(): Promise<Post[]> {
-  const today = todayInMontana();
-  const posts = await getCollection(
-    'blog',
-    // Dates are stored as calendar days at UTC midnight, so the ISO date is the day itself.
-    ({ data }) => import.meta.env.DEV || (!data.draft && data.date.toISOString().slice(0, 10) <= today),
-  );
-  return posts.sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+  const posts = await getPostPages();
+  return import.meta.env.DEV ? posts : posts.filter((post) => !isScheduled(post));
 }
 
 /** Categories that actually have posts, with counts, in first-seen order. */

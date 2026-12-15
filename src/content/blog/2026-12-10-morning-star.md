@@ -15,7 +15,7 @@ heroImageAlt: A red sun through smokey skies and shrubs in the foreground.
 excerpt: "In the chill of early morning, before the break of day, heaven’s
   children now awaken. Choose today the road you travel: will you walk in night
   eternal or live in light of Morning Star?"
-draft: true
+draft: false
 ---
 
 In the chill of early morning, before the break of day

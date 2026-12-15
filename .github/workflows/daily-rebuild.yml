@@ -1,0 +1,24 @@
+# Rebuilds the site every morning so blog posts with a future Publish Date
+# go live on their day. Triggers a Vercel deploy hook stored as the
+# VERCEL_DEPLOY_HOOK repository secret.
+name: Daily rebuild
+
+on:
+  schedule:
+    # 13:05 UTC = 6:05 a.m. MST (7:05 a.m. during daylight time).
+    - cron: '5 13 * * *'
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  rebuild:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Trigger Vercel deploy hook
+        env:
+          HOOK: ${{ secrets.VERCEL_DEPLOY_HOOK }}
+        run: |
+          if [ -z "$HOOK" ]; then echo "VERCEL_DEPLOY_HOOK secret is not set" >&2; exit 1; fi
+          curl -fsS -X POST "$HOOK" > /dev/null
+          echo "Rebuild triggered"

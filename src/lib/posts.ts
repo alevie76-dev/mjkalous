@@ -19,9 +19,23 @@ export function categorySlug(category: string): string {
     .replace(/^-|-$/g, '');
 }
 
-/** Published posts, newest first. Drafts are hidden in production builds only. */
+/** Today's calendar day in Montana, as YYYY-MM-DD. */
+function todayInMontana(): string {
+  return new Date().toLocaleDateString('en-CA', { timeZone: 'America/Denver' });
+}
+
+/**
+ * Published posts, newest first. In production builds, drafts and posts dated in the
+ * future are left out. A daily rebuild (.github/workflows/daily-rebuild.yml) publishes
+ * scheduled posts on their date.
+ */
 export async function getPosts(): Promise<Post[]> {
-  const posts = await getCollection('blog', ({ data }) => import.meta.env.DEV || !data.draft);
+  const today = todayInMontana();
+  const posts = await getCollection(
+    'blog',
+    // Dates are stored as calendar days at UTC midnight, so the ISO date is the day itself.
+    ({ data }) => import.meta.env.DEV || (!data.draft && data.date.toISOString().slice(0, 10) <= today),
+  );
   return posts.sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
 }
 

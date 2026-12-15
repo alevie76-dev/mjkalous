@@ -1,5 +1,5 @@
 ---
-title: And Yet, Jesus Wept
+title: And Yet, Jesus Wept1
 slug: and-yet-jesus-wept
 date: 2026-12-15
 categories:

@@ -1,7 +1,7 @@
 ---
 title: Morning Star
 slug: morning-star
-date: 2026-12-10
+date: 2026-12-22
 categories:
   - Poems
   - Spiritual Reflections
@@ -10,13 +10,13 @@ tags:
   - Poem
   - redemption
   - Choice
+heroImage: /uploads/img_1048.jpeg
+heroImageAlt: A red sun through smokey skies and shrubs in the foreground.
 excerpt: "In the chill of early morning, before the break of day, heaven’s
   children now awaken. Choose today the road you travel: will you walk in night
   eternal or live in light of Morning Star?"
 draft: true
 ---
-
-## *Draft for Michael: your poem as you sent it. Add any context you like before or after it, and choose a photo. Delete this note before publishing.*
 
 In the chill of early morning, before the break of day
 In the quiet time before the sun’s loud light
